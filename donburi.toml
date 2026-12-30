@@ -1,0 +1,68 @@
+# A Donburi package: https://github.com/daylerees/donburi
+format = 1
+
+[package]
+id = "daylerees/donburi-nori"
+name = "Donburi Nori"
+version = "1.0.0"
+summary = "Ink-dark Sway desktop with sharp corners, no gaps and a bar along the bottom."
+description = "README.md"
+authors = ["daylerees"]
+license = "MIT"
+repository = "https://github.com/daylerees/donburi-nori"
+tags = ["minimal", "dark", "flat"]
+
+[[package.previews]]
+file = "previews/1.png"
+alt = "A near-black desktop with two terminals, falling sesame seeds and a thin bar along the bottom"
+
+[environment]
+compositor = "sway"
+files = [{ source = "files/sway/config", target = "{config}/sway/config", template = true }]
+
+[components.waybar]
+files = [{ source = "files/waybar", target = "{config}/waybar" }]
+
+[components.mako]
+files = [{ source = "files/mako/config", target = "{config}/mako/config" }]
+
+[components.swaybg]
+start = "session"
+command = ["swaybg", "-m", "fill", "-i", "{data}/backgrounds/donburi-nori.png"]
+files = [{ source = "files/wallpaper.png", target = "{data}/backgrounds/donburi-nori.png" }]
+
+[components.fuzzel]
+files = [{ source = "files/fuzzel/fuzzel.ini", target = "{config}/fuzzel/fuzzel.ini" }]
+
+[components.kitty]
+files = [{ source = "files/kitty/kitty.conf", target = "{config}/kitty/kitty.conf" }]
+
+[appearance]
+color-scheme = "dark"
+cursor-size = 24
+font = "JetBrains Mono 11"
+monospace-font = "JetBrains Mono 11"
+palette = { background = "#12161a", surface = "#1d2329", text = "#dcdfd9", accent = "#d8bd8a" }
+
+[packages.jetbrains-mono]
+reason = "Font of the terminal and bar"
+names = { arch = ["ttf-jetbrains-mono"], debian = ["fonts-jetbrains-mono"], ubuntu = ["fonts-jetbrains-mono"], fedora = ["jetbrains-mono-fonts"] }
+
+[packages.wireplumber]
+reason = "Volume keys"
+optional = true
+names = { arch = ["wireplumber"], debian = ["wireplumber"], ubuntu = ["wireplumber"], fedora = ["wireplumber"] }
+
+[packages.brightnessctl]
+reason = "Brightness keys of laptops"
+optional = true
+names = { arch = ["brightnessctl"], debian = ["brightnessctl"], ubuntu = ["brightnessctl"], fedora = ["brightnessctl"] }
+
+[local.machine]
+file = "machine"
+description = "Your monitors and keyboard layout."
+default = '''
+# Run `swaymsg -t get_outputs` for names, then for example:
+# output DP-1 mode 2560x1440@144Hz scale 1
+# input type:keyboard xkb_layout us
+'''
